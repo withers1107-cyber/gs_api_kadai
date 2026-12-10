@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本の虫 - 読書育成アプリ</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>本の虫</h1>
+      <div class="total-exp" id="total-exp">累計読書冊数: 0冊</div>
+    </header>
+
+    <!-- 育成ステージ -->
+    <div class="stage-card">
+      <div class="bug-status" id="status-text">第1段階：読書たまご</div>
+      <div class="speech-bubble" id="speech-bubble" aria-live="polite"></div>
+      <div class="bug-visual" id="bug-visual"></div>
+      <div class="step-dots" id="step-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="stage-desc" id="stage-desc">本を1冊食べさせると孵化します</div>
+      <div id="next-action"></div>
+    </div>
+
+    <!-- タブ -->
+    <div class="tabs">
+      <div class="tab active" data-tab="search">本を食べさせる</div>
+      <div class="tab" data-tab="zukan">なかま図鑑</div>
+      <div class="tab" data-tab="history">読書記録</div>
+    </div>
+
+    <!-- タブ1: 検索 -->
+    <div id="tab-search" class="tab-content active">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="読んだ本のタイトルを検索">
+        <button class="search-btn" id="search-btn">検索</button>
+      </div>
+      <p class="api-credit">書誌情報：<a href="https://ndlsearch.ndl.go.jp/" target="_blank" rel="noopener">国立国会図書館サーチ API</a></p>
+      <div id="results"></div>
+    </div>
+
+    <!-- タブ2: 図鑑 -->
+    <div id="tab-zukan" class="tab-content">
+      <div class="zukan-toolbar">
+        <p>見つけた仲間を記録します</p>
+        <button class="zukan-reset-btn" id="zukan-reset-btn" type="button">図鑑をリセット</button>
+      </div>
+      <div class="zukan-grid" id="zukan-grid"></div>
+    </div>
+
+    <!-- 読書記録 -->
+    <div id="tab-history" class="tab-content">
+      <div class="history-toolbar">
+        <h2>読書記録</h2>
+      </div>
+      <div class="reading-history" id="reading-history"></div>
+    </div>
+  </div>
+
+  <dialog class="book-modal" id="book-modal" aria-labelledby="book-modal-title">
+    <div class="book-modal-content">
+      <button class="modal-close" id="modal-close" type="button" aria-label="閉じる">×</button>
+      <h2 id="book-modal-title"></h2>
+      <dl class="book-details" id="book-details"></dl>
+      <div class="modal-actions">
+        <a class="book-link modal-source-link" id="modal-source-link" target="_blank" rel="noopener">NDLサーチで見る</a>
+        <button class="add-btn" id="modal-feed-btn" type="button">食べさせる</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
