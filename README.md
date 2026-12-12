@@ -8,7 +8,7 @@
 読んだ本を食べさせてキャラクターを育てる、API連携型の読書記録・図鑑アプリです。
 国立国会図書館のAPIを使用しています。
 https://ndlsearch.ndl.go.jp/help/api/specifications
-本の検索APIのエンドポイントは、(/Users/nt/Desktop/gs-api-kadai/js/main.js:171) の searchNdl() 内にある https://ndlsearch.ndl.go.jp/api/opensearch 
+本の検索APIのエンドポイントは、 https://ndlsearch.ndl.go.jp/api/opensearch 
 
 3. 工夫した点・こだわった点
 
